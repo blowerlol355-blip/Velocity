@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  velocity-backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - badger_data:/root/data/badger
+    restart: unless-stopped
+
+  velocity-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8080
+    depends_on:
+      - velocity-backend
+
+volumes:
+  badger_data:
